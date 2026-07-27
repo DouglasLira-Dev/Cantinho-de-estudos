@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World</title>
+    <style> 
+        body {
+            font-family: arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            text-align: center;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0,1);
+        }
+
+        h1 {
+            color: #333;
+            font-size: 3em;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.2em;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #mensagem {
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: #2196F3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">   
+        <h1>Hello World!</h1>  
+        <!-- exibindo javascript inline-->
+        <p id="mensagem"></p>
+        
+        <!-- botão para disparar o javascript-->
+        <button onclick="mostrarHelloWorld()">Clique aqui</button>
+        
+        <!-- button que usa addEventListener-->
+         <button id="btnOutro">Ou clique aqui</button>
+    </div>
+    <script>    
+        // exibindo ao carregar a página
+        document.getElementById('mensagem').innerHTML = 'Hello, World! (carregado automaticamente)';
+
+        // função sendo chamada pelo primerio botão
+        function mostrarHelloWorld(){
+            alert('Hello, world!');
+            document.getElementById('mensagem').innerHTML = 'Hello, world! (clicou no primeiro botão)';
+        }
+
+        // usando addEventListener no segundo botão
+        document.getElementById('bntOutro').addEventListener('click', function(){
+            document.getElementById('mensagem').innerHTML = innerHTML = 'hello, world! (clicou no segundo botão)';
+            console.log('Hello, world! - mensagem no console');     
+         })
+
+         // exibindo apenas no console
+         console.log('Hello, world! - mensagem no console ao carregar');
+    </script>
+</body>
+</html>
